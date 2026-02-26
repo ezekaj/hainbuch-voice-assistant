@@ -1,0 +1,7 @@
+{
+  "name": "HAINBUCH Voice Assistant",
+  "description": "An intelligent conversational voice assistant for Hainbuch workholding technology, powered by Gemini 2.5 Flash Native Audio.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

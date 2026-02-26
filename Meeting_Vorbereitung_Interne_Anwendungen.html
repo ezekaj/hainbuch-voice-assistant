@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meeting-Vorbereitung: Interne Anwendungen bei HAINBUCH</title>
+<style>
+  @page {
+    size: A4;
+    margin: 2.5cm;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11pt;
+    line-height: 1.6;
+    color: #2c3e50;
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 40px;
+    background: #fff;
+  }
+
+  /* ── Cover Page ── */
+  .cover {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    page-break-after: always;
+  }
+  .cover-brand {
+    font-size: 36pt;
+    font-weight: 700;
+    color: #1B4F72;
+    letter-spacing: 4px;
+  }
+  .cover-tagline {
+    font-size: 12pt;
+    color: #5D6D7E;
+    font-style: italic;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid #1B4F72;
+    width: 60%;
+  }
+  .cover-title {
+    font-size: 24pt;
+    font-weight: 700;
+    color: #1B4F72;
+    margin-top: 40px;
+  }
+  .cover-subtitle {
+    font-size: 14pt;
+    color: #5D6D7E;
+    margin-top: 10px;
+  }
+  .cover-apps {
+    font-size: 12pt;
+    color: #5D6D7E;
+    font-style: italic;
+    margin-top: 5px;
+  }
+  .cover-meta {
+    margin-top: 60px;
+    border-top: 2px solid #1B4F72;
+    padding-top: 20px;
+    width: 70%;
+  }
+  .cover-meta p {
+    font-size: 10pt;
+    color: #5D6D7E;
+    margin: 5px 0;
+  }
+  .cover-meta strong { color: #2c3e50; }
+
+  /* ── Typography ── */
+  h1 {
+    font-size: 18pt;
+    color: #1B4F72;
+    margin-top: 40px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid #1B4F72;
+    page-break-after: avoid;
+  }
+  h2 {
+    font-size: 14pt;
+    color: #1B4F72;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 12pt;
+    color: #5D6D7E;
+    font-weight: 700;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    page-break-after: avoid;
+  }
+  p { margin-bottom: 12px; }
+
+  /* ── Lists ── */
+  ul, ol {
+    margin: 8px 0 16px 24px;
+  }
+  li { margin-bottom: 6px; }
+
+  /* ── Tables ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 20px 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+  th {
+    background: #1B4F72;
+    color: #fff;
+    font-weight: 700;
+    padding: 10px 14px;
+    text-align: left;
+    border: 1px solid #BDC3C7;
+  }
+  td {
+    padding: 8px 14px;
+    border: 1px solid #BDC3C7;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #F2F3F4; }
+
+  /* ── Info Boxes ── */
+  .info-box {
+    background: #D6EAF8;
+    border-left: 5px solid #1B4F72;
+    border: 1px solid #1B4F72;
+    border-left-width: 5px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-radius: 2px;
+  }
+  .info-box-title {
+    font-weight: 700;
+    color: #1B4F72;
+    font-size: 11pt;
+    margin-bottom: 6px;
+  }
+  .info-box p {
+    font-size: 10pt;
+    margin-bottom: 4px;
+  }
+
+  /* ── Checklist ── */
+  .checklist li {
+    list-style: none;
+    margin-left: -24px;
+    padding-left: 0;
+  }
+  .checklist li::before {
+    content: "\2610  ";
+    font-size: 12pt;
+  }
+
+  /* ── Page breaks ── */
+  .page-break { page-break-before: always; }
+
+  /* ── TOC ── */
+  .toc { margin: 20px 0; }
+  .toc p {
+    margin: 4px 0;
+    font-size: 11pt;
+  }
+  .toc .toc-h1 { font-weight: 700; }
+  .toc .toc-h2 { padding-left: 20px; }
+
+  /* ── Footer ── */
+  .footer-note {
+    text-align: center;
+    font-style: italic;
+    color: #5D6D7E;
+    font-size: 10pt;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid #1B4F72;
+  }
+
+  @media print {
+    body { padding: 0; }
+    .cover { min-height: 100vh; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- DECKBLATT -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-brand">HAINBUCH</div>
+  <div class="cover-tagline">Spannende Technik</div>
+  <div class="cover-title">Meeting-Vorbereitung</div>
+  <div class="cover-subtitle">Anforderungen und Rahmenbedingungen<br>f&uuml;r die Ver&ouml;ffentlichung interner Anwendungen</div>
+  <div class="cover-apps">(HAINBUCH Voice Assistant, Fertigungstechnik Pro Tutor)</div>
+  <div class="cover-meta">
+    <p><strong>Teilnehmer:</strong> Philipp Sommer, Diana B&auml;cker (Personal), Lorenc Ndoj (Entwicklung)</p>
+    <p><strong>Ggf. hinzuzuziehen:</strong> Tobias Reiff (Datenschutzbeauftragter)</p>
+    <p><strong>Datum:</strong> [Termin noch festzulegen]</p>
+    <p><strong>Erstellt:</strong> Februar 2026</p>
+    <p><strong>Erstellt von:</strong> Lorenc Ndoj</p>
+    <p><strong>Status:</strong> Entwurf &ndash; Zur Besprechung</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- INHALTSVERZEICHNIS -->
+<!-- ═══════════════════════════════════════════ -->
+<h1>Inhaltsverzeichnis</h1>
+<div class="toc">
+  <p class="toc-h1">1. Einleitung und Zielsetzung</p>
+  <p class="toc-h1">2. Urheberrecht</p>
+  <p class="toc-h2">2.1 Rechtliche Grundlagen</p>
+  <p class="toc-h2">2.2 Urheberrechtliche Risiken bei internen Anwendungen</p>
+  <p class="toc-h2">2.3 Handlungsempfehlungen</p>
+  <p class="toc-h1">3. Hosting &amp; Technische Architektur</p>
+  <p class="toc-h2">3.1 Anforderungen an die Infrastruktur</p>
+  <p class="toc-h2">3.2 Cloud vs. On-Premise</p>
+  <p class="toc-h2">3.3 Empfohlene Architektur f&uuml;r HAINBUCH</p>
+  <p class="toc-h1">4. Interne Server &ndash; Anforderungen und Umsetzung</p>
+  <p class="toc-h2">4.1 Warum interne Server?</p>
+  <p class="toc-h2">4.2 Technische Anforderungen</p>
+  <p class="toc-h2">4.3 Umsetzungsplan</p>
+  <p class="toc-h1">5. Datenschutz (DSGVO)</p>
+  <p class="toc-h2">5.1 Relevante Datenschutzanforderungen</p>
+  <p class="toc-h2">5.2 Einbeziehung Betriebsrat &amp; Datenschutzbeauftragter</p>
+  <p class="toc-h2">5.3 Datenschutz-Folgenabsch&auml;tzung (DSFA)</p>
+  <p class="toc-h2">5.4 Technische und organisatorische Ma&szlig;nahmen (TOM)</p>
+  <p class="toc-h1">6. Betroffene Anwendungen im &Uuml;berblick</p>
+  <p class="toc-h1">7. Offene Fragen und Diskussionspunkte</p>
+  <p class="toc-h1">8. Zeitplan und n&auml;chste Schritte</p>
+  <p class="toc-h1">9. Anhang: Checkliste vor Ver&ouml;ffentlichung</p>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 1. EINLEITUNG UND ZIELSETZUNG -->
+<!-- ═══════════════════════════════════════════ -->
+<h1>1. Einleitung und Zielsetzung</h1>
+
+<h2>1.1 Hintergrund</h2>
+<p>Im Rahmen der Digitalisierungsstrategie bei HAINBUCH werden aktuell zwei interne Anwendungen von Lorenc Ndoj entwickelt: der <strong>HAINBUCH Voice Assistant (&bdquo;Sofia&ldquo;)</strong> &ndash; eine KI-basierte Echtzeit-Sprachassistentin f&uuml;r Produktberatung auf Basis von Google Gemini &ndash; sowie der <strong>Fertigungstechnik Pro Tutor</strong> &ndash; eine interaktive Lern-App f&uuml;r Mitarbeiterschulungen im Bereich Fertigungstechnik. Diese Anwendungen sollen Arbeitsprozesse optimieren, Wissen effizienter vermitteln und die Kundenberatung verbessern.</p>
+<p>Bevor diese Anwendungen unternehmensweit ausgerollt werden k&ouml;nnen, m&uuml;ssen jedoch mehrere kritische Rahmenbedingungen gepr&uuml;ft und sichergestellt werden. Dieses Dokument dient als umfassende Vorbereitung f&uuml;r das geplante Meeting mit der Personalabteilung und fasst alle relevanten Themenfelder zusammen.</p>
+
+<h2>1.2 Ziel des Meetings</h2>
+<p>Das Meeting mit Philipp Sommer und Diana B&auml;cker (Personalabteilung) hat folgende Zielsetzungen:</p>
+<ol>
+  <li>Gemeinsame Bewertung der rechtlichen Rahmenbedingungen (Urheberrecht, Datenschutz)</li>
+  <li>Abstimmung der technischen Anforderungen (Hosting, interne Server)</li>
+  <li>Festlegung des Prozesses zur Einbeziehung von Betriebsrat und Datenschutzbeauftragtem</li>
+  <li>Definition konkreter n&auml;chster Schritte und Verantwortlichkeiten</li>
+  <li>Diskussion &uuml;ber M&ouml;glichkeiten und Grenzen des Einsatzes der Anwendungen bei HAINBUCH</li>
+</ol>
+
+<div class="info-box">
+  <div class="info-box-title">Kernfrage des Meetings</div>
+  <p>Wie k&ouml;nnen die entwickelten Anwendungen (HAINBUCH Voice Assistant &bdquo;Sofia&ldquo;, Fertigungstechnik Pro Tutor) bei HAINBUCH rechtskonform, datenschutzgerecht und technisch sicher eingesetzt werden? Insbesondere: Wie ist mit der aktuellen Google-Gemini-API-Anbindung des Voice Assistants umzugehen? Welche Punkte m&uuml;ssen vorab noch angepasst werden?</p>
+</div>
+
+<h2>1.3 Beteiligte Personen und Rollen</h2>
+<table>
+  <tr><th>Person</th><th>Abteilung / Rolle</th><th>Verantwortungsbereich</th></tr>
+  <tr><td>Lorenc Ndoj</td><td>Entwicklung</td><td>Technische Entwicklung: HAINBUCH Voice Assistant &amp; Fertigungstechnik Pro Tutor</td></tr>
+  <tr><td>Philipp Sommer</td><td>Personal / HR</td><td>Personalrechtliche Bewertung</td></tr>
+  <tr><td>Diana B&auml;cker</td><td>Personal / HR</td><td>Organisatorische Abstimmung</td></tr>
+  <tr><td>Tobias Reiff</td><td>Datenschutzbeauftragter</td><td>DSGVO-Konformit&auml;t, Datenschutz-Folgenabsch&auml;tzung</td></tr>
+  <tr><td>Betriebsrat</td><td>Arbeitnehmervertretung</td><td>Mitbestimmung bei Mitarbeiter&uuml;berwachung</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 2. URHEBERRECHT -->
+<!-- ═══════════════════════════════════════════ -->
+<h1>2. Urheberrecht</h1>
+
+<h2>2.1 Rechtliche Grundlagen</h2>
+<p>Das Urheberrecht spielt eine zentrale Rolle bei der Entwicklung und Ver&ouml;ffentlichung interner Anwendungen. Folgende Rechtsgrundlagen sind relevant:</p>
+
+<table>
+  <tr><th>Rechtsgrundlage</th><th>Relevanz f&uuml;r HAINBUCH</th></tr>
+  <tr><td>Urheberrechtsgesetz (UrhG)</td><td>Schutz von Software als Sprachwerk (&sect;&nbsp;69a UrhG). Eigenentwicklungen von Mitarbeitern geh&ouml;ren grunds&auml;tzlich dem Arbeitgeber (&sect;&nbsp;69b UrhG).</td></tr>
+  <tr><td>EU-Richtlinie 2009/24/EG</td><td>Rechtsschutz von Computerprogrammen auf EU-Ebene.</td></tr>
+  <tr><td>Lizenzrecht</td><td>Nutzungsbedingungen von Drittanbieter-Bibliotheken, Frameworks und KI-Modellen m&uuml;ssen gepr&uuml;ft werden.</td></tr>
+  <tr><td>KI-spezifisches Urheberrecht</td><td>Inhalte, die von KI generiert werden, haben keinen klaren urheberrechtlichen Schutz &ndash; aber die Trainingsdaten k&ouml;nnen urheberrechtlich gesch&uuml;tzt sein.</td></tr>
+</table>
+
+<h2>2.2 Urheberrechtliche Risiken bei internen Anwendungen</h2>
+
+<h3>a) Fertigungstechnik Pro Tutor (Lern-App)</h3>
+<ul>
+  <li>Lerninhalte (Texte, Bilder, Videos) k&ouml;nnen urheberrechtlich gesch&uuml;tzt sein</li>
+  <li>Bei der Verwendung externer Materialien (z.&thinsp;B. Normen, Fachb&uuml;cher, Herstellerdokumentation) muss die Lizenz gepr&uuml;ft werden</li>
+  <li>Eigene Schulungsinhalte von HAINBUCH-Mitarbeitern unterliegen ggf. dem Arbeitnehmer-Urheberrecht</li>
+  <li>Verwendete Frameworks und Bibliotheken (Open Source) haben eigene Lizenzbedingungen (MIT, GPL, Apache)</li>
+</ul>
+
+<h3>b) HAINBUCH Voice Assistant (&bdquo;Sofia&ldquo;)</h3>
+<ul>
+  <li>Das zugrunde liegende KI-Modell <strong>Google Gemini 2.5 Flash Native Audio</strong> unterliegt den Nutzungsbedingungen von Google (Google AI Studio / Gemini API Terms of Service)</li>
+  <li>Die Wissensbasis enth&auml;lt 40 Unterseiten von hainbuch.com &ndash; interne Nutzungsrechte sind zu pr&uuml;fen</li>
+  <li>Google Search API ist integriert &ndash; die Nutzungsbedingungen f&uuml;r kommerzielle Einbettung m&uuml;ssen gepr&uuml;ft werden</li>
+  <li>Generierte Antworten k&ouml;nnen unbeabsichtigt gesch&uuml;tzte Inhalte reproduzieren</li>
+  <li>Sprachsynthese erfolgt &uuml;ber Google (Stimme &bdquo;Kore&ldquo;): Stimmenrechte und Pers&ouml;nlichkeitsrechte beachten</li>
+  <li>React-Framework (MIT-Lizenz) und weitere Open-Source-Bibliotheken (@google/genai) sind im Einsatz</li>
+</ul>
+
+<div class="info-box">
+  <div class="info-box-title">Handlungsbedarf</div>
+  <p>Alle verwendeten Drittanbieter-Komponenten m&uuml;ssen in einem Software Bill of Materials (SBOM) dokumentiert werden. Lizenzen sind auf Kompatibilit&auml;t mit interner Nutzung zu pr&uuml;fen.</p>
+</div>
+
+<h2>2.3 Handlungsempfehlungen</h2>
+<ol>
+  <li><strong>Lizenzaudit durchf&uuml;hren:</strong> Vollst&auml;ndige Auflistung aller verwendeten Bibliotheken, Frameworks, KI-Modelle und deren Lizenzbedingungen.</li>
+  <li><strong>SBOM erstellen:</strong> Software Bill of Materials f&uuml;r jede Anwendung anlegen und pflegen.</li>
+  <li><strong>Eigene Inhalte kennzeichnen:</strong> Klare Trennung zwischen eigenem und fremdem geistigem Eigentum.</li>
+  <li><strong>Nutzungsrechte f&uuml;r Schulungsmaterialien sichern:</strong> Schriftliche Freigaben von Autoren und Lizenzgebern einholen.</li>
+  <li><strong>Rechtsberatung einholen:</strong> Pr&uuml;fung der Gesamtsituation durch eine auf IT-Recht spezialisierte Kanzlei.</li>
+</ol>
+
+<div class="page-break"></div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 3. HOSTING & TECHNISCHE ARCHITEKTUR -->
+<!-- ═══════════════════════════════════════════ -->
+<h1>3. Hosting &amp; Technische Architektur</h1>
+
+<h2>3.1 Anforderungen an die Infrastruktur</h2>
+<p>Die technische Architektur muss mehrere Anforderungen gleichzeitig erf&uuml;llen:</p>
+<ul>
+  <li><strong>Verf&uuml;gbarkeit:</strong> Die Anwendungen m&uuml;ssen w&auml;hrend der Arbeitszeiten zuverl&auml;ssig erreichbar sein (Ziel: 99,5&thinsp;% Uptime).</li>
+  <li><strong>Performance:</strong> Insbesondere die Sprachassistentin ben&ouml;tigt niedrige Latenzzeiten f&uuml;r ein gutes Nutzererlebnis.</li>
+  <li><strong>Skalierbarkeit:</strong> Die Infrastruktur muss mit steigenden Nutzerzahlen mitwachsen k&ouml;nnen.</li>
+  <li><strong>Sicherheit:</strong> Unternehmensdaten d&uuml;rfen nicht &uuml;ber externe Server flie&szlig;en.</li>
+  <li><strong>Wartbarkeit:</strong> Updates und Patches m&uuml;ssen effizient eingespielt werden k&ouml;nnen.</li>
+  <li><strong>Compliance:</strong> Alle gesetzlichen und internen Richtlinien m&uuml;ssen erf&uuml;llt werden.</li>
+</ul>
+
+<h2>3.2 Cloud vs. On-Premise</h2>
+<p>F&uuml;r die Bereitstellung der Anwendungen kommen grunds&auml;tzlich drei Modelle in Frage:</p>
+
+<table>
+  <tr><th>Kriterium</th><th>Cloud (Public)</th><th>On-Premise (Intern)</th></tr>
+  <tr><td>Datensouver&auml;nit&auml;t</td><td>Eingeschr&auml;nkt &ndash; Abh&auml;ngigkeit vom Anbieter</td><td><strong>Voll</strong> &ndash; Daten bleiben im Unternehmen</td></tr>
+  <tr><td>DSGVO-Konformit&auml;t</td><td>M&ouml;glich, aber aufw&auml;ndiger (AV-Vertrag, SCCs)</td><td><strong>Einfacher</strong> &ndash; Keine Daten&uuml;bertragung an Dritte</td></tr>
+  <tr><td>Initialer Aufwand</td><td><strong>Gering</strong> &ndash; Schnelle Bereitstellung</td><td>H&ouml;her &ndash; Hardware und Einrichtung n&ouml;tig</td></tr>
+  <tr><td>Laufende Kosten</td><td>Variabel, ggf. hoch bei hoher Nutzung</td><td>Feste Kosten, langfristig oft g&uuml;nstiger</td></tr>
+  <tr><td>Sicherheit</td><td>Abh&auml;ngig vom Anbieter</td><td><strong>Volle Kontrolle</strong> &ndash; Eigene Firewall, VPN</td></tr>
+  <tr><td>Betriebsrat-Akzeptanz</td><td>Kritisch &ndash; Externe Datenverarbeitung</td><td><strong>Bevorzugt</strong> &ndash; Interne Kontrolle</td></tr>
+  <tr><td>Wartung / Updates</td><td>Managed vom Anbieter</td><td>Eigenes IT-Team erforderlich</td></tr>
+</table>
+
+<div class="info-box">
+  <div class="info-box-title">Empfehlung</div>
+  <p>F&uuml;r HAINBUCH empfiehlt sich eine On-Premise-L&ouml;sung oder eine Private-Cloud-L&ouml;sung, um maximale Datensouver&auml;nit&auml;t, Betriebsrat-Konformit&auml;t und Sicherheit zu gew&auml;hrleisten. Hybridmodelle (On-Premise + Private Cloud) k&ouml;nnen bei Bedarf evaluiert werden.</p>
+</div>
+
+<h2>3.3 Empfohlene Architektur f&uuml;r HAINBUCH</h2>
+<p>Die folgende Architektur wird f&uuml;r die internen Anwendungen vorgeschlagen:</p>
+
+<table>
+  <tr><th>Komponente</th><th>Empfehlung</th></tr>
+  <tr><td>Webserver</td><td>Nginx oder Apache als Reverse Proxy auf internem Server</td></tr>
+  <tr><td>Backend</td><td>Node.js / Python (je nach Anwendung) auf dedizierten Servern</td></tr>
+  <tr><td>Datenbank</td><td>PostgreSQL oder MySQL auf separatem internen Server</td></tr>
+  <tr><td>KI-Modell (Voice Assistant)</td><td><strong>Aktuell:</strong> Google Gemini 2.5 Flash Native Audio via Cloud-API. <strong>Ziel:</strong> Lokales KI-Modell-Deployment (z.&thinsp;B. via Docker/Kubernetes) oder Private-Cloud-L&ouml;sung mit AV-Vertrag</td></tr>
+  <tr><td>Authentifizierung</td><td>Integration mit bestehendem Active Directory / LDAP</td></tr>
+  <tr><td>Netzwerk</td><td>Zugriff nur &uuml;ber internes Netzwerk / VPN</td></tr>
+  <tr><td>Monitoring</td><td>Prometheus / Grafana f&uuml;r &Uuml;berwachung und Alerting</td></tr>
+  <tr><td>Backup</td><td>T&auml;gliche automatisierte Backups auf separatem Storage</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 4. INTERNE SERVER -->
+<!-- ═══════════════════════════════════════════ -->
+<h1>4. Interne Server &ndash; Anforderungen und Umsetzung</h1>
+
+<h2>4.1 Warum interne Server?</h2>
+<p>Die Entscheidung f&uuml;r interne Server basiert auf mehreren gewichtigen Gr&uuml;nden:</p>
+<ul>
+  <li><strong>Datensouver&auml;nit&auml;t:</strong> Sensible Mitarbeiterdaten (Lernfortschritte, Nutzungsmuster, Sprachaufnahmen) verlassen nie das Unternehmensnetzwerk.</li>
+  <li><strong>Betriebsrat-Konformit&auml;t:</strong> Der Betriebsrat wird eine externe Verarbeitung von Mitarbeiterdaten voraussichtlich kritisch sehen. Interne Server erleichtern die Zustimmung erheblich.</li>
+  <li><strong>DSGVO-Vereinfachung:</strong> Keine Auftragsverarbeitungsvertr&auml;ge (AV-Vertr&auml;ge) mit Cloud-Anbietern erforderlich. Keine Pr&uuml;fung von Standardvertragsklauseln (SCCs) bei Drittlandtransfers.</li>
+  <li><strong>Kontrolle:</strong> Vollst&auml;ndige Kontrolle &uuml;ber Zugriff, Logging, Verschl&uuml;sselung und Datenl&ouml;schung.</li>
+  <li><strong>Ausfallsicherheit:</strong> Keine Abh&auml;ngigkeit von externen Internetverbindungen f&uuml;r den Betrieb.</li>
+</ul>
+
+<h2>4.2 Technische Anforderungen</h2>
+
+<table>
+  <tr><th>Anforderung</th><th>Beschreibung</th><th>Priorit&auml;t</th></tr>
+  <tr><td>Hardware</td><td>Dedizierte Server mit ausreichend RAM, CPU und SSD-Speicher f&uuml;r KI-Inferenz</td><td>Hoch</td></tr>
+  <tr><td>GPU (f&uuml;r KI)</td><td>GPU-Server (z.&thinsp;B. NVIDIA A100/A10) f&uuml;r lokale KI-Modellinferenz</td><td>Hoch</td></tr>
+  <tr><td>Netzwerk</td><td>Gigabit-Ethernet, interne Segmentierung, VLAN-Trennung</td><td>Hoch</td></tr>
+  <tr><td>Betriebssystem</td><td>Linux (Ubuntu Server LTS oder RHEL) f&uuml;r Stabilit&auml;t</td><td>Mittel</td></tr>
+  <tr><td>Containerisierung</td><td>Docker + Kubernetes f&uuml;r einfaches Deployment und Skalierung</td><td>Mittel</td></tr>
+  <tr><td>SSL/TLS</td><td>Interne Zertifikate f&uuml;r verschl&uuml;sselte Kommunikation</td><td>Hoch</td></tr>
+  <tr><td>Backup-System</td><td>Automatisierte t&auml;gliche Backups mit Off-Site-Replikation</td><td>Hoch</td></tr>
+  <tr><td>Monitoring</td><td>24/7-&Uuml;berwachung mit automatischem Alerting</td><td>Mittel</td></tr>
+</table>
+
+<h2>4.3 Umsetzungsplan</h2>
+<p>Die Umsetzung der internen Server-Infrastruktur sollte in Phasen erfolgen:</p>
+
+<table>
+  <tr><th>Phase</th><th>Ma&szlig;nahmen</th></tr>
+  <tr><td>Phase 1: Bestandsaufnahme<br>(Woche 1&ndash;2)</td><td>Evaluation der vorhandenen IT-Infrastruktur. Abstimmung mit der IT-Abteilung &uuml;ber verf&uuml;gbare Ressourcen und Kapazit&auml;ten.</td></tr>
+  <tr><td>Phase 2: Planung<br>(Woche 3&ndash;4)</td><td>Erstellung des technischen Konzepts. Spezifikation der ben&ouml;tigten Hardware. Budgetfreigabe einholen.</td></tr>
+  <tr><td>Phase 3: Beschaffung<br>(Woche 5&ndash;8)</td><td>Bestellung und Lieferung der Hardware. Aufbau und Grundkonfiguration der Server.</td></tr>
+  <tr><td>Phase 4: Einrichtung<br>(Woche 9&ndash;12)</td><td>Installation von Betriebssystem, Docker, Kubernetes. Deployment der Anwendungen. Netzwerkkonfiguration und Sicherheitsh&auml;rtung.</td></tr>
+  <tr><td>Phase 5: Test<br>(Woche 13&ndash;14)</td><td>Lasttests, Penetrationstests und Funktionspr&uuml;fung. Abnahme durch IT und Datenschutzbeauftragten.</td></tr>
+  <tr><td>Phase 6: Go-Live<br>(Woche 15)</td><td>Schrittweiser Rollout an Pilotgruppe. &Uuml;berwachung und Optimierung. Vollst&auml;ndiger Rollout nach Freigabe.</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 5. DATENSCHUTZ (DSGVO) -->
+<!-- ═══════════════════════════════════════════ -->
+<h1>5. Datenschutz (DSGVO)</h1>
+
+<h2>5.1 Relevante Datenschutzanforderungen</h2>
+<p>Der Einsatz interner Anwendungen, die personenbezogene Daten von Mitarbeitern verarbeiten, unterliegt strengen datenschutzrechtlichen Anforderungen:</p>
+
+<table>
+  <tr><th>DSGVO-Artikel</th><th>Anforderung und Relevanz</th></tr>
+  <tr><td>Art. 5 &ndash; Grunds&auml;tze</td><td>Datenminimierung, Zweckbindung, Speicherbegrenzung. Nur die f&uuml;r den Zweck notwendigen Daten d&uuml;rfen verarbeitet werden.</td></tr>
+  <tr><td>Art. 6 &ndash; Rechtsm&auml;&szlig;igkeit</td><td>Rechtsgrundlage f&uuml;r die Verarbeitung: Berechtigtes Interesse (Art. 6 Abs. 1 lit. f) oder Einwilligung (Art. 6 Abs. 1 lit. a).</td></tr>
+  <tr><td>Art. 13/14 &ndash; Informationspflicht</td><td>Mitarbeiter m&uuml;ssen transparent &uuml;ber die Datenverarbeitung informiert werden.</td></tr>
+  <tr><td>Art. 25 &ndash; Privacy by Design</td><td>Datenschutz muss von Anfang an in die Entwicklung integriert werden.</td></tr>
+  <tr><td>Art. 35 &ndash; DSFA</td><td>Bei hohem Risiko f&uuml;r Betroffene ist eine Datenschutz-Folgenabsch&auml;tzung Pflicht.</td></tr>
+  <tr><td>Art. 32 &ndash; Sicherheit</td><td>Angemessene technische und organisatorische Ma&szlig;nahmen (TOMs) sind zu implementieren.</td></tr>
+  <tr><td>&sect;&nbsp;26 BDSG &ndash; Besch&auml;ftigtendatenschutz</td><td>Besondere Regelungen f&uuml;r die Datenverarbeitung im Besch&auml;ftigungskontext.</td></tr>
+</table>
+
+<h2>5.2 Einbeziehung Betriebsrat &amp; Datenschutzbeauftragter</h2>
+<p>Die Einbeziehung des Betriebsrats und des Datenschutzbeauftragten Tobias Reiff ist nicht optional, sondern gesetzlich und betrieblich vorgeschrieben:</p>
+
+<h3>Betriebsrat</h3>
+<ul>
+  <li><strong>Mitbestimmungsrecht nach &sect;&nbsp;87 Abs. 1 Nr. 6 BetrVG:</strong> Bei technischen Einrichtungen, die das Verhalten oder die Leistung von Mitarbeitern &uuml;berwachen k&ouml;nnen, hat der Betriebsrat ein zwingendes Mitbestimmungsrecht.</li>
+  <li><strong>Fertigungstechnik Pro Tutor:</strong> Wenn Lernfortschritte oder Nutzungszeiten erfasst werden, liegt potenziell eine Leistungs&uuml;berwachung vor.</li>
+  <li><strong>HAINBUCH Voice Assistant:</strong> Echtzeit-Audio-Streaming &uuml;ber Mikrofon. Wenn Nutzungsprotokolle oder Sprachaufnahmen gespeichert werden, ist eine &Uuml;berwachung m&ouml;glich. Besonders kritisch: Audio-Daten werden aktuell an Google-Server &uuml;bermittelt.</li>
+  <li><strong>Empfehlung:</strong> Fr&uuml;hzeitige Einbindung des Betriebsrats in den Entwicklungsprozess, idealerweise mit einer Betriebsvereinbarung.</li>
+</ul>
+
+<h3>Datenschutzbeauftragter (Tobias Reiff)</h3>
+<ul>
+  <li><strong>Beratung nach Art. 39 DSGVO:</strong> Der DSB ber&auml;t das Unternehmen hinsichtlich der Einhaltung der DSGVO.</li>
+  <li><strong>Datenschutz-Folgenabsch&auml;tzung:</strong> Der DSB muss in die Durchf&uuml;hrung einer DSFA eingebunden werden (Art. 35 Abs. 2 DSGVO).</li>
+  <li><strong>Verzeichnis der Verarbeitungst&auml;tigkeiten:</strong> Die Anwendungen m&uuml;ssen im Verarbeitungsverzeichnis dokumentiert werden.</li>
+</ul>
+
+<div class="info-box">
+  <div class="info-box-title">Empfohlenes Vorgehen</div>
+  <p>1. Gespr&auml;ch mit Tobias Reiff zur Abstimmung der Datenschutzanforderungen</p>
+  <p>2. Erstellung einer Datenschutz-Folgenabsch&auml;tzung (DSFA) f&uuml;r beide Anwendungen</p>
+  <p>3. Entwurf einer Betriebsvereinbarung in Zusammenarbeit mit Betriebsrat und HR</p>
+  <p>4. Erstellung einer Datenschutzerkl&auml;rung f&uuml;r die Mitarbeiter als Nutzer</p>
+</div>
+
+<h2>5.3 Datenschutz-Folgenabsch&auml;tzung (DSFA)</h2>
+<p>F&uuml;r beide Anwendungen wird eine DSFA empfohlen, da sie potenziell hohe Risiken f&uuml;r die Rechte und Freiheiten der Mitarbeiter bergen:</p>
+
+<table>
+  <tr><th>DSFA-Element</th><th>Inhalt</th></tr>
+  <tr><td>Beschreibung der Verarbeitung</td><td>Welche Daten werden von wem, wie und zu welchem Zweck verarbeitet?</td></tr>
+  <tr><td>Notwendigkeit und Verh&auml;ltnism&auml;&szlig;igkeit</td><td>Ist die Verarbeitung f&uuml;r den Zweck erforderlich? Gibt es mildere Mittel?</td></tr>
+  <tr><td>Risikobewertung</td><td>Welche Risiken bestehen f&uuml;r die Betroffenen (Mitarbeiter)?</td></tr>
+  <tr><td>Abhilfema&szlig;nahmen</td><td>Welche technischen und organisatorischen Ma&szlig;nahmen mindern die Risiken?</td></tr>
+  <tr><td>Stellungnahme des DSB</td><td>Bewertung durch Tobias Reiff</td></tr>
+  <tr><td>Betriebsrat-Beteiligung</td><td>Dokumentierte Zustimmung oder Betriebsvereinbarung</td></tr>
+</table>
+
+<h2>5.4 Technische und organisatorische Ma&szlig;nahmen (TOM)</h2>
+<p>Folgende TOMs sollten implementiert werden:</p>
+
+<table>
+  <tr><th>Kategorie</th><th>Ma&szlig;nahme</th><th>Umsetzung</th></tr>
+  <tr><td>Zutrittskontrolle</td><td>Physischer Zugangsschutz zu Serverr&auml;umen</td><td>Schl&uuml;sselkarten, Protokollierung</td></tr>
+  <tr><td>Zugangskontrolle</td><td>Authentifizierung &uuml;ber Active Directory</td><td>SSO, 2-Faktor-Authentifizierung</td></tr>
+  <tr><td>Zugriffskontrolle</td><td>Rollenbasiertes Berechtigungskonzept</td><td>RBAC, Prinzip der minimalen Rechte</td></tr>
+  <tr><td>Trennungskontrolle</td><td>Mandantenf&auml;higkeit, Datentrennung</td><td>Separate Datenbanken/Schemas</td></tr>
+  <tr><td>Pseudonymisierung</td><td>Lerndaten nur mit pseudonymisierten IDs</td><td>Mapping-Tabelle separat gespeichert</td></tr>
+  <tr><td>Verschl&uuml;sselung</td><td>Daten in Transit und at Rest verschl&uuml;sseln</td><td>TLS 1.3, AES-256</td></tr>
+  <tr><td>Protokollierung</td><td>Zugriffe und &Auml;nderungen protokollieren</td><td>Audit-Logs mit begrenzter Aufbewahrung</td></tr>
+  <tr><td>L&ouml;schkonzept</td><td>Automatische L&ouml;schung nach Aufbewahrungsfrist</td><td>Cronjobs, Datenbank-Policies</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 6. BETROFFENE ANWENDUNGEN IM ÜBERBLICK -->
+<!-- ═══════════════════════════════════════════ -->
+<h1>6. Betroffene Anwendungen im &Uuml;berblick</h1>
+
+<p>Die folgenden Anwendungen sind Gegenstand des Meetings und m&uuml;ssen hinsichtlich aller beschriebenen Kriterien gepr&uuml;ft werden:</p>
+
+<h2>6.1 HAINBUCH Voice Assistant (&bdquo;Sofia&ldquo;)</h2>
+<table>
+  <tr><th>Aspekt</th><th>Details</th></tr>
+  <tr><td>Beschreibung</td><td>KI-basierte Echtzeit-Sprachassistentin f&uuml;r Produktberatung, Verkaufsunterst&uuml;tzung und technische Auskunft zu HAINBUCH Spanntechnik. Die KI-Persona &bdquo;Sofia&ldquo; ber&auml;t Kunden und Mitarbeiter in nat&uuml;rlicher Sprache.</td></tr>
+  <tr><td>Technologie-Stack</td><td>React 19 + TypeScript, Vite 6, Google Gemini 2.5 Flash Native Audio (Echtzeit-Audio-Streaming), Google Search API Integration</td></tr>
+  <tr><td>KI-Modell</td><td>Google Gemini 2.5 Flash &ndash; Native Audio Preview (gemini-2.5-flash-native-audio-preview-12-2025) mit Sprach-Persona &bdquo;Kore&ldquo;</td></tr>
+  <tr><td>Wissensbasis</td><td>Umfassende HAINBUCH-Produktdatenbank: MAXXOS T212/T211, MANDO, Microspanndorn, Schnellwechselsysteme, Zubeh&ouml;r, Service-Angebote (40 Unterseiten hainbuch.com)</td></tr>
+  <tr><td>Nutzer</td><td>Verkauf, Kundenservice, technischer Support &ndash; perspektivisch alle Mitarbeiter und externe Kunden</td></tr>
+  <tr><td>Verarbeitete Daten</td><td>Echtzeit-Mikrofon-Audio (PCM 16kHz), Spracheingaben, Textanfragen, Audio-Ausgabe (24kHz), Nutzungsprotokolle, Zeitstempel</td></tr>
+  <tr><td>Datenschutz-Risiko</td><td><strong>Hoch</strong> &ndash; Echtzeit-Sprach-Streaming &uuml;ber externe Google-API. Audio-Daten werden an Google-Server gesendet. Bei Biometrie-Erkennung gilt Art. 9 DSGVO.</td></tr>
+  <tr><td>Urheberrecht-Risiko</td><td>Mittel bis Hoch &ndash; Google Gemini Lizenzbedingungen, Google Search API Nutzungsbedingungen, KI-generierte Antworten k&ouml;nnten gesch&uuml;tzte Inhalte reproduzieren</td></tr>
+  <tr><td>Hosting</td><td><strong>Kritisch:</strong> Aktuell nutzt die App die Google Gemini Cloud-API (API-Key basiert). Audio-Daten flie&szlig;en &uuml;ber externe Server. F&uuml;r internen Einsatz muss gepr&uuml;ft werden: AV-Vertrag mit Google, lokales KI-Modell-Deployment oder Private-Cloud-Alternative.</td></tr>
+  <tr><td>Betriebsrat-Relevanz</td><td><strong>Sehr hoch</strong> &ndash; Echtzeit-Sprach&uuml;berwachung ist besonders sensibel. Mikrofon-Zugriff erforderlich.</td></tr>
+</table>
+
+<h2>6.2 Fertigungstechnik Pro Tutor (Lern-App)</h2>
+<table>
+  <tr><th>Aspekt</th><th>Details</th></tr>
+  <tr><td>Beschreibung</td><td>Interaktive Lern-App f&uuml;r Mitarbeiterschulungen im Bereich Fertigungstechnik. Vermittelt Wissen &uuml;ber Spanntechnik, Zerspanungsprozesse und HAINBUCH-Produkte durch strukturierte Lernpfade und Wissenstests.</td></tr>
+  <tr><td>Nutzer</td><td>Alle Mitarbeiter bei HAINBUCH &ndash; insbesondere neue Mitarbeiter, Fertigung, Vertrieb, Service</td></tr>
+  <tr><td>Verarbeitete Daten</td><td>Name, Abteilung, Lernfortschritt, Testergebnisse, Nutzungsdauer, Zeitstempel, ggf. Zertifikate</td></tr>
+  <tr><td>Datenschutz-Risiko</td><td>Mittel bis Hoch &ndash; Lernfortschritte und Testergebnisse k&ouml;nnten als Leistungsbewertung interpretiert werden</td></tr>
+  <tr><td>Urheberrecht-Risiko</td><td>Mittel &ndash; Abh&auml;ngig von der Herkunft der Lerninhalte (Normen, Fachb&uuml;cher, Herstellerdokumentation, eigene Schulungsmaterialien)</td></tr>
+  <tr><td>Hosting</td><td>Interner Server empfohlen &ndash; Mitarbeiter-Lerndaten sollten das Unternehmensnetzwerk nicht verlassen</td></tr>
+  <tr><td>Betriebsrat-Relevanz</td><td><strong>Hoch</strong> &ndash; Mitbestimmungspflichtig nach &sect;&nbsp;87 Abs. 1 Nr. 6 BetrVG (Leistungs&uuml;berwachung)</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 7. OFFENE FRAGEN UND DISKUSSIONSPUNKTE -->
+<!-- ═══════════════════════════════════════════ -->
+<h1>7. Offene Fragen und Diskussionspunkte</h1>
+
+<p>Folgende Fragen sollten im Meeting gekl&auml;rt werden:</p>
+
+<h2>7.1 Urheberrecht</h2>
+<ol>
+  <li>Wurde bereits eine Bestandsaufnahme aller verwendeten Drittanbieter-Lizenzen durchgef&uuml;hrt?</li>
+  <li>Gibt es eine rechtliche Bewertung der KI-Modell-Lizenzen durch die Rechtsabteilung?</li>
+  <li>Wie wird sichergestellt, dass Schulungsinhalte keine urheberrechtlich gesch&uuml;tzten Materialien Dritter enthalten?</li>
+</ol>
+
+<h2>7.2 Hosting &amp; Technik</h2>
+<ol>
+  <li>Welche Server-Ressourcen stehen aktuell bei HAINBUCH intern zur Verf&uuml;gung?</li>
+  <li>Gibt es ausreichend GPU-Kapazit&auml;t f&uuml;r das lokale KI-Modell?</li>
+  <li>Wer &uuml;bernimmt die Wartung und Administration der Server langfristig?</li>
+  <li>Ist ein separates Budget f&uuml;r die Server-Infrastruktur verf&uuml;gbar?</li>
+</ol>
+
+<h2>7.3 Datenschutz</h2>
+<ol>
+  <li>Wann kann ein Gespr&auml;ch mit Tobias Reiff (DSB) stattfinden?</li>
+  <li>Gibt es bereits eine Betriebsvereinbarung f&uuml;r digitale Lernplattformen bei HAINBUCH?</li>
+  <li>Welche Daten m&uuml;ssen zwingend erfasst werden und welche k&ouml;nnen anonymisiert werden?</li>
+  <li>Wie lange sollen Nutzungsdaten gespeichert werden (Aufbewahrungsfristen)?</li>
+  <li>Wird eine Einwilligung der Mitarbeiter eingeholt oder auf berechtigtes Interesse gest&uuml;tzt?</li>
+</ol>
+
+<h2>7.4 Organisation &amp; Personal</h2>
+<ol>
+  <li>Wie wird die Schulung der Mitarbeiter im Umgang mit den Anwendungen organisiert?</li>
+  <li>Wer ist langfristig f&uuml;r den Betrieb und die Weiterentwicklung verantwortlich?</li>
+  <li>Gibt es eine Pilotphase oder wird direkt unternehmensweit ausgerollt?</li>
+</ol>
+
+<div class="page-break"></div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 8. ZEITPLAN UND NÄCHSTE SCHRITTE -->
+<!-- ═══════════════════════════════════════════ -->
+<h1>8. Zeitplan und n&auml;chste Schritte</h1>
+
+<p>Auf Basis der Meeting-Ergebnisse wird folgender vorl&auml;ufiger Zeitplan vorgeschlagen:</p>
+
+<table>
+  <tr><th>Zeitraum</th><th>Ma&szlig;nahme</th><th>Verantwortlich</th></tr>
+  <tr><td>Woche 1&ndash;2</td><td>Meeting mit HR (Philipp Sommer, Diana B&auml;cker)</td><td>Lorenc Ndoj</td></tr>
+  <tr><td>Woche 2&ndash;3</td><td>Gespr&auml;ch mit Tobias Reiff (Datenschutz)</td><td>Lorenc Ndoj + HR</td></tr>
+  <tr><td>Woche 3&ndash;4</td><td>Lizenzaudit und SBOM-Erstellung</td><td>Lorenc Ndoj</td></tr>
+  <tr><td>Woche 4&ndash;6</td><td>Datenschutz-Folgenabsch&auml;tzung (DSFA) erstellen</td><td>Lorenc Ndoj + Tobias Reiff</td></tr>
+  <tr><td>Woche 5&ndash;7</td><td>Entwurf Betriebsvereinbarung</td><td>HR + Betriebsrat</td></tr>
+  <tr><td>Woche 6&ndash;8</td><td>Technisches Konzept finalisieren</td><td>Lorenc Ndoj + IT</td></tr>
+  <tr><td>Woche 8&ndash;12</td><td>Aufbau Server-Infrastruktur</td><td>IT-Abteilung + Lorenc Ndoj</td></tr>
+  <tr><td>Woche 12&ndash;14</td><td>Test- und Abnahmephase</td><td>Alle Beteiligten</td></tr>
+  <tr><td>Woche 15</td><td>Pilotstart mit ausgew&auml;hlter Gruppe</td><td>Lorenc Ndoj + HR</td></tr>
+  <tr><td>Woche 18&ndash;20</td><td>Evaluation und vollst&auml;ndiger Rollout</td><td>Alle Beteiligten</td></tr>
+</table>
+
+<div class="info-box">
+  <div class="info-box-title">Wichtiger Hinweis</div>
+  <p>Dieser Zeitplan ist vorl&auml;ufig und muss im Meeting abgestimmt werden. Die tats&auml;chliche Timeline h&auml;ngt von der Verf&uuml;gbarkeit der Beteiligten, Budgetfreigaben und technischen Voraussetzungen ab.</p>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 9. ANHANG: CHECKLISTE -->
+<!-- ═══════════════════════════════════════════ -->
+<h1>9. Anhang: Checkliste vor Ver&ouml;ffentlichung</h1>
+
+<p>Die folgende Checkliste fasst alle notwendigen Schritte zusammen, die vor der Ver&ouml;ffentlichung einer internen Anwendung abgeschlossen sein m&uuml;ssen:</p>
+
+<h2>Urheberrecht</h2>
+<ul class="checklist">
+  <li>Lizenzaudit aller Drittanbieter-Komponenten durchgef&uuml;hrt</li>
+  <li>Software Bill of Materials (SBOM) erstellt und dokumentiert</li>
+  <li>KI-Modell-Lizenzen gepr&uuml;ft und freigegeben</li>
+  <li>Schulungsinhalte auf Urheberrechtsverletzungen gepr&uuml;ft</li>
+  <li>Nutzungsrechte f&uuml;r alle externen Materialien schriftlich gesichert</li>
+  <li>Rechtliche Bewertung durch IT-Rechtsexperten abgeschlossen</li>
+</ul>
+
+<h2>Hosting &amp; Technik</h2>
+<ul class="checklist">
+  <li>Technisches Konzept erstellt und freigegeben</li>
+  <li>Server-Hardware beschafft und eingerichtet</li>
+  <li>Netzwerkkonfiguration (VPN, Firewall, VLAN) abgeschlossen</li>
+  <li>SSL/TLS-Zertifikate installiert</li>
+  <li>Backup-System konfiguriert und getestet</li>
+  <li>Monitoring und Alerting eingerichtet</li>
+  <li>Lasttests und Penetrationstests bestanden</li>
+</ul>
+
+<h2>Datenschutz</h2>
+<ul class="checklist">
+  <li>Datenschutz-Folgenabsch&auml;tzung (DSFA) durchgef&uuml;hrt</li>
+  <li>Verarbeitungsverzeichnis aktualisiert</li>
+  <li>Technische und organisatorische Ma&szlig;nahmen (TOMs) implementiert</li>
+  <li>Betriebsvereinbarung mit Betriebsrat abgeschlossen</li>
+  <li>Datenschutzerkl&auml;rung f&uuml;r Mitarbeiter erstellt</li>
+  <li>L&ouml;schkonzept und Aufbewahrungsfristen definiert</li>
+  <li>Freigabe durch Datenschutzbeauftragten Tobias Reiff</li>
+</ul>
+
+<h2>Organisation</h2>
+<ul class="checklist">
+  <li>Schulungskonzept f&uuml;r Endanwender erstellt</li>
+  <li>Verantwortlichkeiten f&uuml;r Betrieb und Wartung definiert</li>
+  <li>Eskalationsprozesse bei Sicherheitsvorf&auml;llen festgelegt</li>
+  <li>Pilotgruppe ausgew&auml;hlt und informiert</li>
+  <li>Feedback-Mechanismus f&uuml;r Nutzer eingerichtet</li>
+  <li>Go-Live-Freigabe durch alle Beteiligten erteilt</li>
+</ul>
+
+<br><br>
+<div class="footer-note">
+  <p>Dieses Dokument wurde als Grundlage f&uuml;r das Meeting mit der Personalabteilung erstellt.</p>
+  <p>Es dient der internen Diskussion und wird nach dem Meeting entsprechend aktualisiert.</p>
+</div>
+
+</body>
+</html>

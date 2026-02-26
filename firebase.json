@@ -1,0 +1,13 @@
+{
+  "hosting": {
+    "site": "hainbuch-voice-sofia",
+    "public": "dist",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}
